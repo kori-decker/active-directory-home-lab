@@ -133,5 +133,6 @@ graph TD
 ---
 
 ## Future Enhancements
-- Deploy an optional Linux VM (`UBUNTU-01`) to host a local ticketing system (e.g., osTicket).
-- Expand GPOs with desktop wallpaper restrictions and software deployment.
+- **Linux & Ticketing (`UBUNTU-01`):** Deploy an Ubuntu VM and install a ticketing system to log and track Help Desk tickets.
+- **PowerShell Automation:** Write a PowerShell script to bulk-import new mock users from a `.csv` file into Active Directory (`lab.local` OUs and security groups).
+- **Monitoring & Logs:** Set up **Wazuh** to track failed login attempts and account lockouts.
