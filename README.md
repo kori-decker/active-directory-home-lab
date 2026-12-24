@@ -59,7 +59,7 @@ graph TD
   2. Verified `LAB\dchen` could sign in successfully on `WIN11-CLIENT01`.
 - **Takeaway / Help Desk Note:** Verified the user's identity, unlocked the account in Active Directory on `DC01`, and reminded the user that 5 failed attempts temporarily lock the account for 30 minutes to protect against brute-force logins.
 
-### Entry #002 — Forgotten Password & Forced Change at Next Logon (`ecarter`)
+### Entry #002 — Forgotten Password
 - **Date:** 2026-12-24
 - **Affected VM(s):** WIN11-CLIENT01, DC01
 - **Symptom / Error Message:** User (`Emily Carter` / `LAB\ecarter`) reported forgetting her domain password and being unable to sign in. After reset, sign-in displayed: `"The user's password must be changed before signing in."`
@@ -74,7 +74,7 @@ graph TD
   3. On `WIN11-CLIENT01`, signed in as `LAB\ecarter` with the temporary password, confirmed the forced password change prompt appeared, set a new permanent password, and verified access to the Windows 11 desktop.
 - **Takeaway / Help Desk Note:** Reset the user's password to a temporary credential and enforced a mandatory change at next logon so the user immediately sets a private password that only they know—keeping the account secure while restoring access quickly.
 
-### Entry #003 — Missing Mapped Drive / Group Policy Verification (`dchen`)
+### Entry #003 — Missing Mapped Drive
 - **Date:** 2026-12-24
 - **Affected VM(s):** WIN11-CLIENT01, DC01
 - **Symptom / Error Message:** User (`David Chen` / `LAB\dchen`) reported that the `Sales Shared Drive (S:)` appeared missing under This PC.
