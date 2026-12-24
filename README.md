@@ -20,26 +20,18 @@ A self-hosted Windows Active Directory home lab built in **VMware Workstation Pr
 | **WIN11-CLIENT01** | Windows 11 Pro (Domain-Joined Client) | 2 | 6 GB | 50 GB | DHCP | End-user simulation |
 
 ### Network Diagram
-```text
-          +--------------------------------------------------+
-          |            Host Machine (Windows PC)             |
-          |     VMware Workstation Pro (Ryzen 7 7700X)       |
-          +--------------------------------------------------+
-                                   |
-                         [ VMnet2 — Host-Only ]
-                        Subnet: 10.0.10.0/24
-                       Gateway: 10.0.10.1
-                                   |
-            +----------------------+----------------------+
-            |                                             |
-+-----------------------+                     +-----------------------+
-|         DC01          |                     |     WIN11-CLIENT01    |
-|  Windows Server 2022  |                     |     Windows 11 Pro    |
-|   IP: 10.0.10.10      | <---- DNS / AD ---- |       IP: DHCP        |
-|   DNS: 10.0.10.10     |   (lab.local GPO)   |   DNS: 10.0.10.10     |
-| Roles: AD DS, DNS,    |                     |  Logged in as domain  |
-|   DHCP, File Share    |                     |  users (dchen, etc.)  |
-+-----------------------+                     +-----------------------+
+```mermaid
+graph TD
+    Host["<b>Host Machine (Windows PC)</b><br/>VMware Workstation Pro<br/>Ryzen 7 7700X"]
+    Net["<b>VMnet2 — Host-Only Network</b><br/>Subnet: 10.0.10.0/24 | Gateway: 10.0.10.1"]
+    DC["<b>DC01</b><br/>Windows Server 2022<br/>IP: 10.0.10.10 | DNS: 10.0.10.10<br/>Roles: AD DS, DNS, DHCP, File Share"]
+    Client["<b>WIN11-CLIENT01</b><br/>Windows 11 Pro<br/>IP: DHCP | DNS: 10.0.10.10<br/>Domain Users: dchen, ecarter, etc."]
+
+    Host --> Net
+    Net --> DC
+    Net --> Client
+    Client <-->|"DNS / AD (lab.local GPO)"| DC
+
 ```
 
 ## Key Configurations
