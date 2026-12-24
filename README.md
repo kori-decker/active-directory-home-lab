@@ -99,32 +99,41 @@ A self-hosted Windows Active Directory home lab built in **VMware Workstation Pr
 
 ### Network & Infrastructure
 ![Isolated VMnet2 Network](Screenshots/VMnet2.png)
+
 *Isolated Host-Only `VMnet2` (`10.0.10.0/24`) virtual network configured in VMware Workstation Pro with local DHCP disabled so `DC01` manages IP addressing.*
 
 ### Active Directory Structure (`lab.local`)
 ![WIN11-CLIENT01 in ADUC](Screenshots/WIN11-CLIENT01%20in%20ADUC.png)
+
 *`WIN11-CLIENT01` joined to the `lab.local` domain under Computers.*
 
 ![Sales OU in ADUC](Screenshots/Sales%20OU%20in%20ADUC.png)
+
 *`Sales` OU containing mock users (`David Chen`, `Emily Carter`) and the `Sales_Team` Global Security Group.*
 
 ![HR OU in ADUC](Screenshots/HR%20OU%20in%20ADUC.png)
+
 *`HR` OU containing `Michael Davis` and the `HR_Team` Global Security Group.*
 
 ![IT OU in ADUC](Screenshots/ITOU%20in%20ADUC.png)
+
 *`IT` OU containing `James Miller`, `Sarah Johnson`, and the `HelpDesk_Staff` Global Security Group.*
 
 ### Group Policy & Shared Drive Verification
 ![Map Sales Drive GPO](Screenshots/Map%20Sales%20Drive.png)
+
 *`Map Sales Drive (S:)` Group Policy Object linked to `lab.local/Sales` and enabled.*
 
 ![Password Policy](Screenshots/Password%20Policy.png)
+
 *Domain-wide Password Policy configured under `Default Domain Policy`.*
 
 ![Account Policy](Screenshots/Account%20Policy.png)
+
 *Account Lockout Policy configured under `Default Domain Policy`.*
 
 ![Sales Shared Drive and gpresult](Screenshots/Shared%20Sales%20Drive.png)
+
 *`Sales Shared Drive (S:)` mapped on `WIN11-CLIENT01` alongside `gpresult /r` verifying `Map Sales Drive (S:)` applied from `DC01.lab.local`.*
 
 ---
