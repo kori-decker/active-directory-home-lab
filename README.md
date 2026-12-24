@@ -83,7 +83,7 @@ graph TD
   1. Ran `ipconfig /flushdns` and `gpupdate /force` in Command Prompt on `WIN11-CLIENT01` to refresh DNS and Group Policy.
   2. Ran `gpresult /r` to verify that `Map Sales Drive (S:)` appeared under **Applied Group Policy Objects**.
   3. Checked File Explorer > **This PC** and confirmed connectivity to `\\DC01\Sales`.
-- **Root Cause:** No active outage; verified the `S:` drive mapping was intact and applied via Group Policy. (In a real scenario, often caused by a user looking in the wrong folder/Quick Access or a stale session needing `gpupdate /force`.)
+- **Root Cause:** No active outage; verified the `S:` drive mapping was intact and applied via Group Policy.
 - **Resolution / Fix:** Confirmed the `Map Sales Drive (S:)` GPO was actively applied, verified read/write access to `\\DC01\Sales`, and showed the user where to locate it under **This PC > Network locations**.
 - **Takeaway / Help Desk Note:** Verified network connectivity, flushed DNS, and confirmed Group Policy application with `gpresult /r` before confirming with the user that their shared drive was accessible under This PC.
 
