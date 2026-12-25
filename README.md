@@ -16,7 +16,7 @@ A self-hosted Windows Active Directory home lab built in **VMware Workstation Pr
 
 | VM Name | OS / Role | vCPU | RAM | Disk | IP Address | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **DC01** | Windows Server 2022 (AD DS, DNS, DHCP) | 2 | 4 GB | 60 GB | `10.0.10.10` (Static) | Primary Domain Controller |
+| **DC01** | Windows Server 2025 (AD DS, DNS, DHCP) | 2 | 4 GB | 60 GB | `10.0.10.10` (Static) | Primary Domain Controller |
 | **WIN11-CLIENT01** | Windows 11 Pro (Domain-Joined Client) | 2 | 6 GB | 50 GB | DHCP | End-user simulation |
 
 ### Network Diagram
@@ -27,7 +27,7 @@ graph TD
 
     subgraph VMs ["Virtual Machines (lab.local)"]
         direction LR
-        DC["<b>DC01</b><br/>Windows Server 2022<br/>IP: 10.0.10.10 | DNS: 10.0.10.10<br/>Roles: AD DS, DNS, DHCP, File Share"]
+        DC["<b>DC01</b><br/>Windows Server 2025<br/>IP: 10.0.10.10 | DNS: 10.0.10.10<br/>Roles: AD DS, DNS, DHCP, File Share"]
         Client["<b>WIN11-CLIENT01</b><br/>Windows 11 Pro<br/>IP: DHCP | DNS: 10.0.10.10<br/>Users: dchen, ecarter, etc."]
         Client <-->|"DNS / AD (GPO)"| DC
     end
